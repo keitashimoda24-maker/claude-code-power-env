@@ -1,0 +1,27 @@
+{
+  "_comment": "Example wiring. Merge the relevant parts into your ~/.claude/settings.json or project .claude/settings.json. Adjust the absolute paths to where you cloned this repo.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 /ABS/PATH/claude-code-power-env/hooks/danger_lock.py" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 /ABS/PATH/claude-code-power-env/hooks/danger_lock.py" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 /ABS/PATH/claude-code-power-env/hooks/lint_on_save.py" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "Operation categories to lock across concurrent Claude Code sessions. Each value is a list of regexes matched against the Bash command. Only lock ops where concurrent execution actually causes damage. Edit freely for your own stack.",
+  "patterns": {
+    "deploy": [
+      "\\bgcloud\\s+run\\s+deploy\\b",
+      "\\bgcloud\\s+functions\\s+deploy\\b",
+      "\\bvercel\\b.*--prod\\b",
+      "\\bvercel\\s+deploy\\b",
+      "\\bnetlify\\s+deploy\\b.*--prod\\b",
+      "\\bkubectl\\s+apply\\b",
+      "\\bterraform\\s+apply\\b",
+      "\\bserverless\\s+deploy\\b"
+    ],
+    "db-migrate": [
+      "\\b(alembic|prisma|knex|rails)\\b[^\\n]*\\b(migrate|deploy|db:migrate)\\b",
+      "\\bgcloud\\s+firestore\\b[^\\n]*\\b(import|export)\\b"
+    ],
+    "destroy": [
+      "\\bgcloud\\s+projects\\s+delete\\b",
+      "\\bgcloud\\s+secrets\\b[^\\n]*\\b(delete|destroy)\\b",
+      "\\bterraform\\s+destroy\\b",
+      "\\baws\\s+s3\\s+rb\\b"
+    ]
+  }
+}
