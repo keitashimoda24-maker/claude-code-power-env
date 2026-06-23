@@ -1,5 +1,7 @@
 # claude-code-power-env
 
+[![CI](https://github.com/keitashimoda24-maker/claude-code-power-env/actions/workflows/ci.yml/badge.svg)](https://github.com/keitashimoda24-maker/claude-code-power-env/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 Guardrail hooks that make a **multi-session, high-throughput [Claude Code](https://claude.com/claude-code)
 setup safe and self-correcting.** If you run several Claude Code tabs at once and let them move
 fast, two failure modes show up: sessions stepping on each other during dangerous operations, and
